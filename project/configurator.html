@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<title>Configurator — Neon Atelier</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: #0a0a0b; }
+  #root { height: 100vh; display: flex; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="components/data.js"></script>
+<script type="text/babel" src="components/NeonText.jsx"></script>
+<script type="text/babel" src="components/PreviewStage.jsx"></script>
+<script type="text/babel" src="components/OptionsPanel.jsx"></script>
+<script type="text/babel" src="components/Tweaks.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function Configurator() {
+  const [text, setText]   = useState('Your text');
+  const [font, setFont]   = useState('dancing');
+  const [color, setColor] = useState('soft-white');
+  const [size, setSize]   = useState('s');
+  const [shape, setShape] = useState('cut');
+  const [power, setPower] = useState('eu');
+  const [scene, setScene] = useState('living-dark');
+  const [neonOn, setNeonOn] = useState(true);
+  const [showMeasure, setShowMeasure] = useState(true);
+  const [align, setAlign] = useState('center');
+
+  const state = { text, font, color, size, shape, power, scene, neonOn, showMeasure, align };
+
+  const onReset = () => {
+    setText('Your text'); setFont('dancing'); setColor('soft-white');
+    setSize('s'); setShape('cut'); setPower('eu'); setScene('living-dark');
+    setNeonOn(true); setShowMeasure(true); setAlign('center');
+  };
+
+  const setters = {
+    setText, setFont, setColor, setSize, setShape, setPower, setScene,
+    setNeonOn, setShowMeasure, setAlign, onReset,
+  };
+
+  return (
+    <>
+      <window.PreviewStage state={state} setters={setters} />
+      <window.OptionsPanel state={state} setters={setters} />
+      <window.Tweaks />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Configurator />);
+</script>
+</body>
+</html>
